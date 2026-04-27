@@ -1,0 +1,8 @@
+# Binaries and build artifacts
+/bin/
+/dist/
+/coverage.out
+/cover.out
+
+# Editor and OS files
+.DS_Store
