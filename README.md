@@ -64,7 +64,7 @@ func main() {
 
 `Watch` accepts the same table identifier used by `DescribeTable`, so you can pass either:
 
-- a table name, such as `"users"`
+- a table name, such as `"table_name"`
 - a table ARN
 
 ## Behavior
@@ -80,7 +80,7 @@ import "time"
 
 ch := client.Watch(
 	ctx,
-	"users",
+	"table_name",
 	ddbwatch.WithBufferSize(32),
 	ddbwatch.WithPollInterval(250*time.Millisecond),
 	ddbwatch.WithStreamRefreshInterval(15*time.Second),
