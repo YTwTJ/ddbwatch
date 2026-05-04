@@ -60,6 +60,9 @@ func (w *watcher) watchShards() {
 				})
 				// TODO: consider retry on transient errors
 				if err != nil {
+					if w.ctx.Err() != nil {
+						return
+					}
 					w.sendErr(err)
 					continue
 				}
@@ -88,10 +91,16 @@ func (w *watcher) updateShards() {
 		TableName: aws.String(w.table),
 	})
 	if err != nil {
+		if w.ctx.Err() != nil {
+			return
+		}
 		w.sendErr(err)
 		return
 	}
 	if tableOutput.Table == nil || tableOutput.Table.LatestStreamArn == nil {
+		if w.ctx.Err() != nil {
+			return
+		}
 		w.sendErr(errors.New("table has no stream"))
 		return
 	}
@@ -107,6 +116,9 @@ func (w *watcher) updateShards() {
 			Limit:                 aws.Int32(100), // TODO: make it an option
 		})
 		if err != nil {
+			if w.ctx.Err() != nil {
+				return
+			}
 			w.sendErr(err)
 			return
 		}
@@ -138,6 +150,9 @@ func (w *watcher) updateShards() {
 			ShardIteratorType: shardIterType,
 		})
 		if err != nil {
+			if w.ctx.Err() != nil {
+				return
+			}
 			w.sendErr(err)
 			continue
 		}
