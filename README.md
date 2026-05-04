@@ -1,8 +1,8 @@
 # ddbwatch
 
-`ddbwatch` is a small Go library for consuming DynamoDB Streams through a channel-based API.
+`ddbwatch` simplifies consuming DynamoDB Streams in Go.
 
-It is built on the AWS SDK for Go v2 and is intended to make it easy to start watching a table without wiring the Streams APIs together yourself.
+Built on the AWS SDK for Go v2, `ddbwatch` lets you subscribe to a DynamoDB table stream and watch events without wiring the Streams APIs together yourself.
 
 ## Install
 
@@ -71,7 +71,7 @@ func main() {
 
 - Records are delivered in batches through the returned channel.
 - Errors are delivered on the same channel as `WatchResponse{Err: ...}`.
-- The initial shard scan starts from the latest position, so you typically start the watcher before writing new items.
+- Events for the same DynamoDB item, identified by the same partition key and sort key, are delivered in stream order.
 
 ## Advanced Options
 
